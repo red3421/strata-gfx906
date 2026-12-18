@@ -1,12 +1,12 @@
 # Strata on modded MI50 / Vega II (gfx906), Windows
 
 Strata 引擎在魔改显卡（Vega II / 魔改 MI50，gfx906）+ Windows 上的完整可运行版本，含引擎源码改动、App 接线与解压即用便携包。
-
+ps：经过3天，烧了11亿token终于强兼了
 ## 这是什么
 
 - **上游**: [Niko1221/Strata](https://github.com/Niko1221/Strata)
 - **目标硬件**: AMD Vega II / 魔改 MI50（gfx906，需魔改驱动，Windows）
-- **状态**: 引擎端到端跑通（generate / serve / app 聊天 / 图片识别），约 20 tok/s
+- **状态**: 引擎端到端跑通（generate / serve / app 聊天 / 图片识别），
 
 ## 关键改动（相对上游）
 
