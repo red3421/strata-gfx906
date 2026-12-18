@@ -1,0 +1,33 @@
+{
+  "exe": "C:\\strata\\build-906-win-o2\\strata.exe",
+  "cwd": "C:\\strata\\build-906-win-o2",
+  "model_name": "Qwen4-35B-A3B-Ultra-gfx906",
+  "tokenizer": "C:\\strata-models\\pack\\tokenizer",
+  "log": "C:\\strata-models\\strata-native.log",
+  "args": [
+    "--serve",
+    "--pack", "C:\\strata-models\\pack",
+    "--native", "C:\\strata-models\\Ultra.gguf",
+    "--native-dense-gguf", "C:\\strata-models\\Ultra.gguf",
+    "--ple-gguf", "C:\\strata-models\\Qwen4-35B-A3B-PLE-Q4.gguf",
+    "--expert-profile", "C:\\strata-models\\profile.bin",
+    "--ple-io", "direct",
+    "--expert-cache", "auto",
+    "--kv", "int8",
+    "--spec", "2",
+    "--max-context", "8192",
+    "--suffix-draft", "0",
+    "--lookup-max-t", "0",
+    "--prefill", "4096"
+  ],
+  "env": {
+    "STRATA_SPEC_FIXED": "1",
+    "STRATA_SPEC_FIXED_TABLE": "0.05,9999,9999,9999,9999,9999,9999,9999,9999,9999,9999,9999"
+  },
+  "lib_dirs": [
+    "C:\\strata\\build-906-win-o2",
+    "C:\\strata\\.rocm-win\\Lib\\site-packages\\_rocm_sdk_core\\bin",
+    "C:\\strata\\.rocm-win\\Lib\\site-packages\\_rocm_sdk_devel\\bin",
+    "C:\\strata\\.rocm-win\\Lib\\site-packages\\_rocm_sdk_libraries\\bin"
+  ]
+}

@@ -1,7 +1,7 @@
 @echo off
 rem -O2 variant of the gfx906 Windows build (codegen change to dodge the window-capture AV).
 setlocal EnableDelayedExpansion
-set "SRC=C:\Users\Administrator\AppData\Local\Temp\strata-src\Strata-main"
+set "SRC=C:\strata"
 set "ROCM=%SRC%\.rocm-win\lib\site-packages\_rocm_sdk_devel"
 set "ROCM_F=%ROCM:\=/%"
 set "BITCODE=%ROCM_F%/lib/llvm/amdgcn/bitcode"

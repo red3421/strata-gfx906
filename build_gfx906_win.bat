@@ -2,7 +2,7 @@
 rem Strata engine for the modded MI50 (gfx906) on Windows: the CUDA tree compiled as HIP through the compat layer,
 rem TheRock ROCm 10.2 wheels (device-gfx906), q4_lite geometry (Qwen4-35B-A3B).
 setlocal EnableDelayedExpansion
-set "SRC=C:\Users\Administrator\AppData\Local\Temp\strata-src\Strata-main"
+set "SRC=C:\strata"
 set "ROCM=%SRC%\.rocm-win\lib\site-packages\_rocm_sdk_devel"
 set "ROCM_F=%ROCM:\=/%"
 set "BITCODE=%ROCM_F%/lib/llvm/amdgcn/bitcode"

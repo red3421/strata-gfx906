@@ -5797,11 +5797,18 @@ def hip_devices(probe: Path | None = None, text: str | None = None) -> list[dict
         a = re.match(r"arch\s+(gfx[0-9a-f]+)\s*,\s*([\d.]+)\s*GiB", line.strip())
         if a and not found[-1]["arch"]:
             found[-1]["arch"], found[-1]["vram_gb"] = a.group(1), float(a.group(2))
+            continue
+        b = re.match(r"compute\s+capability\s+([\d.]+)\s*,\s*([\d.]+)\s*GiB", line.strip())
+        if b and not found[-1]["arch"]:
+            # A CUDA-compat HIP build (cudaGetDeviceProperties on Windows HIP): it reports cc 9.0 and the memory but
+            # never the gcnArchName.  Take the VRAM, and name-match the card for the arch below.
+            found[-1]["vram_gb"] = float(b.group(2))
+            continue
         elif line.strip().startswith("cannot run:"):
             found[-1]["cannot_run"] = line.strip()[len("cannot run:"):].strip()
     for g in found:
         if not g["arch"]:
-            g["arch"] = "unknown"
+            g["arch"] = next((arch for rx, arch in _WIN_AMD_NAME if rx.search(g.get("name") or "")), "") or "unknown"
         if g["arch"] in AMD_NAMES and g["name"] in ("", "AMD Radeon Graphics"):
             g["name"] = AMD_NAMES[g["arch"]]
     return found
